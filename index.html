@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pitch: Come bien ahorrando - Erick Delgado</title>
+    <style>
+        /* ESTILOS GENERALES (Fáciles de leer) */
+        :root {
+            --primary: #2E86AB; /* Azul confianza */
+            --secondary: #F6511D; /* Naranja energía/acción */
+            --dark: #1a1a1a;
+            --light: #f4f4f4;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        h1, h2, h3 { margin-top: 0; }
+        .section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+        .section-title {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .tagline {
+            font-size: 1.2rem;
+            color: #555;
+            margin-bottom: 40px;
+            text-align: center;
+            font-style: italic;
+        }
+
+        /* PANTALLA 1: HOOK - Carta 3D que se voltea */
+        .card-container {
+            perspective: 1000px;
+            width: 300px;
+            height: 400px;
+            cursor: pointer;
+        }
+        .card-inner {
+            width: 100%;
+            height: 100%;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+            position: relative;
+        }
+        .card-container:hover .card-inner {
+            transform: rotateY(180deg);
+        }
+        .card-front, .card-back {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+            padding: 20px;
+            box-sizing: border-box;
+            text-align: center;
+        }
+        .card-front {
+            background-color: var(--secondary);
+            color: white;
+        }
+        .card-back {
+            background-color: var(--primary);
+            color: white;
+            transform: rotateY(180deg);
+        }
+
+        /* PANTALLA 2: INTERÉS - Tarjetas Turísticas 3D */
+        .interest-grid {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .tourist-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            width: 250px;
+            text-align: center;
+            transition: transform 0.5s ease, box-shadow 0.5s ease;
+        }
+        .tourist-card:hover {
+            transform: rotateX(10deg) rotateZ(-5deg) translateY(-15px) translateZ(20px);
+            box-shadow: 20px 20px 40px rgba(0,0,0,0.2);
+        }
+        .tourist-card h3 { color: var(--primary); }
+        .stat-big { font-size: 2rem; font-weight: bold; color: var(--secondary); margin: 10px 0;}
+
+        /* PANTALLA 3: DESEO - Iconos Redes Sociales */
+        .desire-features {
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .social-icon {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: white;
+            border: 3px solid var(--primary);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        .social-icon::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 0;
+            background: var(--primary);
+            transition: height 0.4s ease;
+            z-index: 1;
+        }
+        .social-icon:hover::before {
+            height: 100%;
+        }
+        .icon-text {
+            position: relative;
+            z-index: 2;
+            font-weight: bold;
+            color: var(--primary);
+            transition: transform 0.6s, color 0.3s;
+        }
+        .social-icon:hover .icon-text {
+            transform: rotateY(360deg);
+            color: white;
+        }
+
+        /* PANTALLA 4: ACCIÓN - Hard Hover */
+        .action-container {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .action-card {
+            width: 300px;
+            height: 300px;
+            background: white;
+            border-radius: 10px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .action-top {
+            height: 100%;
+            background: var(--secondary);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2rem;
+            font-weight: bold;
+            transition: height 0.5s ease, border-radius 0.5s ease, font-size 0.5s ease;
+            border-radius: 0;
+        }
+        .action-content {
+            padding: 20px;
+            text-align: center;
+        }
+        .action-card:hover .action-top {
+            height: 50px;
+            border-radius: 0 0 50% 50%;
+            font-size: 1.2rem;
+        }
+
+        /* PANTALLA 5: CIERRE - Menú Creativo Hover */
+        .close-cta {
+            display: inline-block;
+            padding: 15px 40px;
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 1.5rem;
+            font-weight: bold;
+            position: relative;
+            z-index: 1;
+            transition: color 0.4s ease;
+            margin: 20px;
+        }
+        .close-cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--secondary);
+            transition: width 0.4s ease;
+        }
+        .close-cta::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 100%;
+            height: 0;
+            background: var(--primary);
+            z-index: -1;
+            transition: height 0.4s ease;
+        }
+        .close-cta:hover { color: white; }
+        .close-cta:hover::before { width: 100%; }
+        .close-cta:hover::after { height: 100%; }
+
+    </style>
+</head>
+<body>
+
+    <!-- PANTALLA 1: HOOK (8%) -->
+    <div class="section" style="background-color: #333; color: white;">
+        <h2 class="section-title" style="color: var(--secondary);">El Problema Universitario</h2>
+        <p class="tagline" style="color: #ccc;">Pasa el cursor sobre la carta para ver la solución</p>
+        <div class="card-container">
+            <div class="card-inner">
+                <div class="card-front">
+                    <h1>❌</h1>
+                    <h2>Sin tiempo</h2>
+                    <h2>Sin dinero</h2>
+                    <h2>Sin espacio</h2>
+                    <p>Esto arruina la dieta y las notas.</p>
+                </div>
+                <div class="card-back">
+                    <h1>✅</h1>
+                    <h2>Come Bien</h2>
+                    <h2>Ahorra</h2>
+                    <h2>Rinde</h2>
+                    <p>Adaptamos la comida a tu vida real.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PANTALLA 2: INTERÉS (17%) -->
+    <div class="section">
+        <h2 class="section-title">Nuestra Solución y Mercado</h2>
+        <div class="interest-grid">
+            <div class="tourist-card">
+                <h3>Fórmula</h3>
+                <p>Plato equilibrado + Cocina por lotes (Batch cooking)</p>
+            </div>
+            <div class="tourist-card">
+                <h3>TAM</h3>
+                <div class="stat-big">1'159,000</div>
+                <p>Mercado Nacional</p>
+            </div>
+            <div class="tourist-card">
+                <h3>SAM</h3>
+                <div class="stat-big">521,000</div>
+                <p>Mercado Lima</p>
+            </div>
+            <div class="tourist-card">
+                <h3>SOM</h3>
+                <div class="stat-big">26,000</div>
+                <p>Objetivo Inicial</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- PANTALLA 3: DESEO (33%) -->
+    <div class="section" style="background-color: #eef2f5;">
+        <h2 class="section-title">¿Por qué somos imbatibles?</h2>
+        <p class="tagline">Pasa el cursor para ver nuestras ventajas competitivas</p>
+        <div class="desire-features">
+            <div class="social-icon">
+                <span class="icon-text">Red<br>Exclusiva</span>
+            </div>
+            <div class="social-icon">
+                <span class="icon-text">Costo<br>Cero</span>
+            </div>
+            <div class="social-icon">
+                <span class="icon-text">Mejor<br>Dieta</span>
+            </div>
+        </div>
+        <div style="max-width: 600px; text-align: center; margin-top: 40px; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.05);">
+            <p><strong>Nuestra Barrera de Entrada (Moat):</strong> Red de distribución universitaria + proveedores locales = estructura de costos inigualable.</p>
+            <p><strong>Ventaja Técnica:</strong> Arquitectura No-Code (WhatsApp, Glide, Airtable) sin costos fijos de servidores.</p>
+        </div>
+    </div>
+
+    <!-- PANTALLA 4: ACCIÓN (25%) -->
+    <div class="section">
+        <h2 class="section-title">Nuestro Plan de Acción</h2>
+        <p class="tagline">Pasa el cursor para ver los detalles</p>
+        <div class="action-container">
+            <div class="action-card">
+                <div class="action-top">Q1</div>
+                <div class="action-content">
+                    <h3>Piloto de Validación</h3>
+                    <p>Lanzamiento del plan de cocina por lotes para medir la aceptación real de los estudiantes.</p>
+                </div>
+            </div>
+            <div class="action-card">
+                <div class="action-top">Q2</div>
+                <div class="action-content">
+                    <h3>Consolidación</h3>
+                    <p>Firmar alianzas estratégicas con proveedores locales para optimizar costos y márgenes.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PANTALLA 5: CIERRE (17%) -->
+    <div class="section" style="background-color: var(--dark); color: white;">
+        <h2 class="section-title" style="color: var(--secondary);">Come bien, ahorrando tiempo y dinero</h2>
+        <p class="tagline" style="color: #ccc; font-size: 1.5rem;">El estrés y la mala comida no tienen que ser parte de la universidad.</p>
+        <div>
+            <a href="#" class="close-cta">Invertir en el Futuro</a>
+            <a href="#" class="close-cta">Contáctame</a>
+        </div>
+        <p style="margin-top: 50px; color: #888;">Erick Williams Delgado Rojas</p>
+    </div>
+
+</body>
+</html>
